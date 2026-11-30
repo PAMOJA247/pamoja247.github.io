@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Try Pamoja</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E1512">
+<meta name="description" content="A 1-minute tour of Pamoja. Tap around — nothing is saved. · Ziara ya dakika 1 ya Pamoja.">
+<meta property="og:site_name" content="Pamoja">
+<meta property="og:title" content="Try Pamoja 🌱 See how it works">
+<meta property="og:description" content="A 1-minute tour — tap around, nothing is saved. · Ziara ya dakika 1 — gusa, hakuna kinachohifadhiwa.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pamoja247.github.io/try/">
+<meta property="og:image" content="https://pamoja247.github.io/pamoja-preview.jpg">
+<meta property="og:image:width" content="400">
+<meta property="og:image:height" content="400">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0E1512;--card:#17211D;--soft:#202C27;--line:#2A3833;--ink:#EAF2EE;--muted:#93A69E;--green:#1FA67A;--green-t:#4FD6A5;--amber:#FFC93C;--orange:#FF8A3D;--blue:#4AA8FF;--purple:#8B6CF6;--pink:#FF6FA1}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:600}
+  body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;max-width:520px;margin:0 auto;padding:env(safe-area-inset-top) 0 0}
+  button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+  .fred{font-family:Fredoka,Nunito,sans-serif}
+  header{display:flex;align-items:center;gap:10px;padding:14px 16px 6px}
+  header img{width:40px;height:40px;border-radius:12px;object-fit:cover}
+  header b{display:block;font-family:Fredoka,sans-serif;font-size:20px;line-height:1}
+  header small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+  .lang{margin-left:auto;display:flex;background:var(--soft);border-radius:999px;padding:3px}
+  .lang button{padding:6px 11px;border-radius:999px;font-weight:900;font-size:13px;color:var(--muted)}
+  .lang button.on{background:var(--green);color:#fff}
+  .dots{display:flex;gap:5px;padding:8px 16px 4px}
+  .dots i{flex:1;height:4px;border-radius:99px;background:var(--soft);transition:background .3s}
+  .dots i.on{background:var(--green)}
+  main{flex:1;padding:8px 16px 0;overflow-x:hidden}
+  .step.fwd{animation:in .35s ease}
+  @keyframes in{from{opacity:0;transform:translateX(24px)}}
+  .step.back{animation:inb .35s ease}
+  @keyframes inb{from{opacity:0;transform:translateX(-24px)}}
+  h1{font-family:Fredoka,sans-serif;font-size:27px;line-height:1.15;margin:6px 0 6px}
+  .lead{color:#C9D8D1;font-size:15.5px;line-height:1.5;margin:0 0 14px}
+  .eyebrow{font-size:12px;font-weight:900;letter-spacing:.08em;color:var(--amber);text-transform:uppercase}
+  .card{background:var(--card);border-radius:22px;padding:16px;margin-bottom:12px;border:1px solid rgba(255,255,255,.04);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .row{display:flex;align-items:center;gap:10px}
+  .between{justify-content:space-between}
+  .grow{flex:1;min-width:0}
+  .muted{color:var(--muted)}
+  .tiny{font-size:12px}
+  .pill{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;background:var(--soft);font-size:12.5px;font-weight:800}
+  .pill.g{background:rgba(31,166,122,.2);color:var(--green-t)}
+  .pill.a{background:rgba(255,201,60,.16);color:var(--amber)}
+  .hint{font-size:13px;color:var(--amber);font-weight:800;text-align:center;margin:4px 0 10px;animation:nudge 1.6s ease-in-out infinite}
+  @keyframes nudge{50%{transform:translateY(-3px)}}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 16px;border-radius:16px;background:var(--green);color:#fff;font-weight:900;font-size:15px;text-decoration:none;box-shadow:0 4px 0 #13805c}
+  .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #13805c}
+  .btn.ghost{background:var(--soft);box-shadow:0 4px 0 #111a16;color:var(--ink)}
+  .btn.block{display:flex;width:100%}
+  .btn.sm{padding:9px 13px;font-size:14px;border-radius:13px}
+  /* intro */
+  .hero{text-align:center;padding:16px 4px 4px}
+  .hero img{width:116px;height:116px;border-radius:32px;object-fit:cover;box-shadow:0 12px 30px rgba(0,0,0,.45);animation:float 3s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-6px)}}
+  .flags{font-size:22px;margin:8px 0 2px}
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 6px}
+  .features div{background:var(--soft);border-radius:16px;padding:12px 6px;text-align:center;font-size:12.5px;font-weight:800;line-height:1.25}
+  .features div span{display:block;font-size:24px;margin-bottom:4px}
+  /* home */
+  .greet{background:linear-gradient(135deg,#14855F,#0E7378);border-radius:22px;padding:16px;margin-bottom:12px}
+  .greet .fred{font-size:21px}
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .tile{background:var(--soft);border-radius:18px;padding:12px 6px 10px;text-align:center}
+  .tile svg{width:64px;height:64px;display:block;margin:0 auto 6px}
+  .tile b{display:block;font-family:Fredoka,sans-serif;font-size:18px}
+  .tile small{color:var(--muted);font-size:11.5px;font-weight:800}
+  .ring-bg{fill:none;stroke:rgba(255,255,255,.08);stroke-width:8}
+  .ring{fill:none;stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset .6s ease;transform:rotate(-90deg);transform-origin:50% 50%}
+  .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  /* workout */
+  .ex{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:16px;padding:12px;margin-top:8px;width:100%;text-align:left;transition:background .2s}
+  .ex .em{width:46px;height:46px;border-radius:14px;background:#24352E;display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+  .ex b{display:block;font-size:15.5px}.ex small{color:var(--muted);font-size:13px}
+  .tick{margin-left:auto;width:34px;height:34px;border-radius:50%;border:2.5px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:17px;flex:none;transition:all .2s}
+  .ex.on{background:rgba(31,166,122,.16)}
+  .ex.on .tick{background:var(--green);border-color:var(--green);color:#fff}
+  .win{margin-top:12px;padding:12px;border-radius:16px;text-align:center;font-weight:900;background:linear-gradient(120deg,rgba(31,166,122,.3),rgba(255,201,60,.22));animation:pop .4s ease}
+  @keyframes pop{from{transform:scale(.85);opacity:0}}
+  /* food */
+  .bar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:8px}
+  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--green),var(--amber));transition:width .5s}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+  .chip{padding:8px 12px;border-radius:999px;background:var(--soft);font-weight:800;font-size:13.5px;border:2px solid transparent}
+  .chip.on{border-color:var(--green);color:var(--green-t)}
+  .meal{display:flex;gap:12px;align-items:flex-start}
+  .meal .em{width:62px;height:62px;border-radius:18px;background:linear-gradient(140deg,#4A2E1A,#2C2118);display:flex;align-items:center;justify-content:center;font-size:34px;flex:none}
+  .meal b{display:block;font-size:17px;line-height:1.25}
+  .meal p{margin:4px 0 0;color:var(--muted);font-size:13.5px;line-height:1.4}
+  .rcp{display:inline-flex;gap:6px;margin-top:8px;padding:7px 13px;border-radius:999px;border:1px solid rgba(255,160,80,.45);background:rgba(255,138,61,.15);color:#FFC27A;font-weight:900;font-size:13px}
+  .steps{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+  .steps button{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:9px 10px;border-radius:12px;background:var(--soft);font-size:14px;line-height:1.4}
+  .steps button i{width:24px;height:24px;flex:none;border-radius:50%;background:linear-gradient(140deg,#FF8A3D,#E8792F);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;font-size:12.5px}
+  .steps button.on{background:rgba(31,166,122,.16)}.steps button.on i{background:var(--green)}.steps button.on span{opacity:.6}
+  .eaten{opacity:.6}
+  /* fasting */
+  .fast{text-align:center}
+  .fast svg{width:200px;height:200px;display:block;margin:4px auto}
+  .fast .big{font-family:Fredoka,sans-serif;font-size:40px;fill:#fff}
+  .fast .sm{font-size:13px;fill:var(--muted);font-weight:800}
+  .note{position:fixed;left:50%;top:12px;transform:translate(-50%,-140%);width:min(92vw,420px);background:#F4F6F5;color:#17211D;border-radius:18px;padding:11px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.4);transition:transform .45s cubic-bezier(.2,1.4,.4,1);z-index:30}
+  .note.show{transform:translate(-50%,0)}
+  .note img{width:36px;height:36px;border-radius:9px}
+  .note b{display:block;font-size:13.5px}.note small{font-size:13px;color:#3B4A44}
+  /* journey */
+  .world{border-radius:18px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  .world svg{display:block;width:100%;height:auto}
+  .wlbl{font:800 11px Nunito,sans-serif;fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.55);stroke-width:3px}
+  .wme text{animation:bob 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+  @keyframes bob{50%{transform:translateY(-4px)}}
+  input[type=range]{width:100%;accent-color:var(--green);height:34px;margin:10px 0 0}
+  .whead{display:flex;gap:12px;align-items:center;background:linear-gradient(120deg,rgba(31,166,122,.22),rgba(255,201,60,.12));border-radius:18px;padding:12px;margin-bottom:10px}
+  .whead span{font-size:38px}.whead b{font-family:Fredoka,sans-serif;font-size:18px;display:block}.whead small{color:#C9D8D1;font-size:13px}
+  /* together */
+  .lg{display:flex;align-items:center;gap:10px;padding:10px 4px;border-top:1px solid var(--line)}
+  .lg:first-of-type{border-top:0}
+  .lg .rk{width:22px;text-align:center;font-family:Fredoka,sans-serif;color:var(--muted)}
+  .lg .av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+  .lg b{display:block}.lg small{color:var(--muted);font-size:12.5px}
+  .cheer{position:relative;padding:8px 11px;border-radius:999px;background:var(--soft);font-weight:900;font-size:14px}
+  .cheer.on{background:rgba(255,111,161,.2);color:var(--pink)}
+  .float{position:fixed;pointer-events:none;font-size:26px;z-index:40;animation:up 1s ease-out forwards}
+  @keyframes up{to{transform:translateY(-90px) scale(1.4);opacity:0}}
+  /* privacy */
+  .pv{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line)}
+  .pv:first-child{border-top:0}
+  .pv span{font-size:24px;line-height:1}.pv b{display:block;font-size:15px}.pv small{color:var(--muted);font-size:13.5px;line-height:1.45}
+  /* join */
+  .join{text-align:center;padding-top:10px}
+  .join .stack{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  /* nav */
+  nav{position:sticky;bottom:0;display:flex;gap:10px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(14,21,18,0),var(--bg) 30%)}
+  nav .back{width:52px;flex:none}
+  nav .next{flex:1}
+  .demo{display:block;text-align:center;font-size:11.5px;color:var(--muted);padding:0 16px 4px}
+  #toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,30px);opacity:0;background:#F4F6F5;color:#17211D;padding:10px 16px;border-radius:999px;font-weight:900;font-size:14px;transition:all .3s;z-index:50;max-width:90vw;text-align:center}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  .cf{position:fixed;top:-12px;width:9px;height:14px;border-radius:2px;z-index:45;pointer-events:none;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <img src="../pamoja-preview.jpg" alt="Pamoja">
+  <div><b>Pamoja</b><small id="tag"></small></div>
+  <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="sw">SW</button></div>
+</header>
+<div class="dots" id="dots" aria-hidden="true"></div>
+<main id="stage" aria-live="polite"></main>
+<span class="demo" id="demo"></span>
+<nav><button class="btn ghost back" id="back" aria-label="Back">‹</button><button class="btn next" id="next"></button></nav>
+<div class="note" id="note"><img src="../pamoja-preview.jpg" alt=""><div><b>Pamoja</b><small id="noteT"></small></div></div>
+<div id="toast" role="status"></div>
+<script>
+/* Try Pamoja — a 1-minute interactive tour. Everything lives in this page's memory: nothing is saved or sent anywhere. */
+(function () {
+  // Where "Ask to join" goes. Change this if Pamoja's contact email ever changes.
+  var JOIN_EMAIL = 'pamojawellbeing247@gmail.com';
+  var APP_HOME = 'https://pamoja247.github.io/try/';
+
+  var q = new URLSearchParams(location.search);
+  var FROM = (q.get('from') || '').replace(/[<>"'&]/g, '').trim().slice(0, 30);
+  var LANG = q.get('lang') === 'sw' || (!q.get('lang') && /^sw/i.test(navigator.language || '')) ? 'sw' : 'en';
+
+  var T = {
+    en: {
+      tag: 'Wellbeing together', demo: '🔒 Demo — nothing you tap is saved', next: 'Next ›', start: 'Start the tour ›', join: 'I like it ›', back: 'Back',
+      i_h: 'Welcome to Pamoja', i_p: 'Family and friends in the UK and Tanzania moving more, eating well and cheering each other on — together.',
+      i_from: '💚 {n} invited you to take a look', i_hint: '👆 A 1-minute tour. Tap everything — it’s only a demo.',
+      f1: 'Daily plan', f2: 'Home food', f3: 'Together', f4: 'Gentle fasting', f5: 'Fun progress', f6: 'Private',
+      h_e: 'Home', h_h: 'Your day at a glance', h_p: 'Steps, water and calories in one place, with goals made for you.',
+      h_hi: 'Good morning, Amani 👋', h_st: '🔥 6-day streak', steps: 'steps', water: 'glasses', kcal: 'kcal left',
+      h_w: '💧 Drink a glass', h_s: '👟 Walk 1,000 steps', h_tryit: 'Try the buttons ⬇️', h_wdone: '💧 Water goal done!', h_sdone: '👟 Step goal smashed! 🎉',
+      w_e: 'Workout', w_h: 'A plan made just for you', w_p: 'A fresh 30-day plan every month for your body, level and goals — with safe moves for pregnancy too.',
+      w_t: 'Today · Full body 💪 · about 12 min', w_tap: 'Tap each move when it’s done ⬇️', w_win: '🎉 Workout done! +60 XP · 🔥 7-day streak',
+      ex1: 'Squats', ex2: 'Wall push-ups', ex3: 'Plank', ex4: 'Brisk walk', reps: 'reps', sec: 'seconds', min: 'minutes',
+      fo_e: 'Food', fo_h: 'Home food, made simple', fo_p: 'UK and Tanzanian menus that respect your food needs — with step-by-step recipes.',
+      fo_left: '{n} kcal left today', lunch: 'Lunch', m1: 'Ugali, dagaa & sukuma wiki', m1d: 'Small ugali, dagaa with tomato and plenty of greens.',
+      m2: 'Tuna jacket potato & salad', m2d: 'Baked potato with tuna, sweetcorn and a big side salad.', how: '👩‍🍳 How to make', ate: '✓ I ate this', ateDone: '✓ Eaten — enjoy!',
+      s1a: 'Fry onion and tomato, add the dagaa and simmer 8 minutes.', s1b: 'Stir-fry the sukuma wiki with a pinch of salt.', s1c: 'Make a small ugali and serve with lots of greens.',
+      s2a: 'Microwave the potato 8–10 minutes.', s2b: 'Mix tuna, sweetcorn and a squeeze of lemon.', s2c: 'Fill the potato and serve with a big salad.',
+      fa_e: 'Fasting', fa_h: 'Gentle fasting — only if it suits you', fa_p: 'Pick a simple pattern. Pamoja checks it’s safe for you first and reminds you on your phone.',
+      fa_go: '▶ Start (fast-forward demo)', fa_run: 'Fasting…', fa_done: '🎉 Fast complete! Break it gently with something light.', hrs: 'hours', of: 'of {n} h',
+      fa_note: '1 hour left — you’ve got this! 💪',
+      j_e: 'Weight journey', j_h: 'Progress as a journey, not a boring graph', j_p: 'Losing heads down the mountain to the beach; gaining climbs to the summit. Medals light up as you go.',
+      j_slide: 'Slide to change today’s weight ⬇️', j_lost: 'You’ve lost {n} kg!', j_start: 'Your journey starts here 🚀', j_win: 'Goal reached! 🏆', j_like: 'That’s like {x}', j_kg: 'kg to go', j_m: ['🥉 A quarter of the way!', '🥈 Halfway there!', '🥇 Three-quarters done!', '🏆 Goal reached!'],
+      fun: [[0.5, '🧈', 'a block of butter'], [1, '🍍', 'a pineapple'], [2, '🍉', 'a small watermelon'], [3, '🐈', 'a house cat'], [5, '🎳', 'a bowling ball'], [8, '🐕', 'a small dog']],
+      t_e: 'Together', t_h: 'Cheer each other on', t_p: 'Friendly leagues and team challenges. Others only see your nickname and points — never your weight or health.',
+      t_ch: '🤝 This week: 50,000 steps together', t_tap: 'Send a cheer 👏', cheered: 'Cheered!',
+      p_e: 'Privacy', p_h: 'Your data is yours', p_p: 'Pamoja is a private app for family and friends, by invitation only.',
+      p1: 'Never sold', p1d: 'Your information is never sold, rented or traded. No adverts.',
+      p2: 'Health details stay private', p2d: 'Your weight, food and health answers are never shown to other members.',
+      p3: 'Your own link and PIN', p3d: 'Your PIN is stored scrambled — nobody can read it, not even the admin.',
+      p4: 'You’re in control', p4d: 'Change your answers any time, or ask for your account and data to be deleted.',
+      k_h: 'Like what you see? 💚', k_p: 'Pamoja is for family and friends, by invitation. Ask to join and you’ll get your own personal link and PIN.',
+      k_ask: '✉️ Ask to join', k_share: '📤 Share this tour', k_again: '↺ Take the tour again', k_note: 'This was a demo — nothing you tapped was saved.',
+      mail_s: 'I’d like to join Pamoja', mail_b: 'Hi! I took the Pamoja tour and I’d like to join.{f}\n\nMy name:\nCountry (UK or Tanzania):\nLanguage (English / Kiswahili):\n',
+      mail_f: '\n{n} shared it with me.', share_t: 'Take a look at Pamoja 🌱 — a 1-minute tour, nothing is saved:', copied: 'Link copied ✓',
+      aria: 'Weight journey picture'
+    },
+    sw: {
+      tag: 'Ustawi pamoja', demo: '🔒 Majaribio — hakuna unachogusa kinachohifadhiwa', next: 'Endelea ›', start: 'Anza ziara ›', join: 'Nimeipenda ›', back: 'Nyuma',
+      i_h: 'Karibu Pamoja', i_p: 'Familia na marafiki Uingereza na Tanzania wakijishughulisha zaidi, wakila vizuri na kutiana moyo — pamoja.',
+      i_from: '💚 {n} amekualika uangalie', i_hint: '👆 Ziara ya dakika 1. Gusa kila kitu — ni majaribio tu.',
+      f1: 'Mpango wa kila siku', f2: 'Vyakula vya nyumbani', f3: 'Pamoja', f4: 'Kufunga kwa upole', f5: 'Maendeleo ya kufurahisha', f6: 'Siri',
+      h_e: 'Nyumbani', h_h: 'Siku yako kwa haraka', h_p: 'Hatua, maji na kalori mahali pamoja, na malengo yaliyoandaliwa kwa ajili yako.',
+      h_hi: 'Habari za asubuhi, Amani 👋', h_st: '🔥 Siku 6 mfululizo', steps: 'hatua', water: 'glasi', kcal: 'kcal zimebaki',
+      h_w: '💧 Kunywa glasi', h_s: '👟 Tembea hatua 1,000', h_tryit: 'Jaribu vitufe ⬇️', h_wdone: '💧 Lengo la maji limefikiwa!', h_sdone: '👟 Lengo la hatua limevunjwa! 🎉',
+      w_e: 'Mazoezi', w_h: 'Mpango uliotengenezwa kwa ajili yako', w_p: 'Mpango mpya wa siku 30 kila mwezi kwa mwili wako, kiwango na malengo — pamoja na mazoezi salama ya ujauzito.',
+      w_t: 'Leo · Mwili mzima 💪 · takriban dak 12', w_tap: 'Gusa kila zoezi ukimaliza ⬇️', w_win: '🎉 Mazoezi yamekamilika! +60 XP · 🔥 Siku 7 mfululizo',
+      ex1: 'Squats', ex2: 'Push-up ukutani', ex3: 'Plank', ex4: 'Kutembea haraka', reps: 'mara', sec: 'sekunde', min: 'dakika',
+      fo_e: 'Chakula', fo_h: 'Vyakula vya nyumbani, kwa urahisi', fo_p: 'Menyu za Uingereza na Tanzania zinazoheshimu mahitaji yako ya chakula — na mapishi hatua kwa hatua.',
+      fo_left: 'kcal {n} zimebaki leo', lunch: 'Chakula cha mchana', m1: 'Ugali, dagaa na sukuma wiki', m1d: 'Ugali kidogo, dagaa kwa nyanya na mboga nyingi.',
+      m2: 'Kiazi cha kuoka na tuna na saladi', m2d: 'Kiazi kilichookwa na tuna, mahindi matamu na saladi kubwa.', how: '👩‍🍳 Jinsi ya kupika', ate: '✓ Nimekula', ateDone: '✓ Umekula — furahia!',
+      s1a: 'Kaanga kitunguu na nyanya, ongeza dagaa upike dakika 8.', s1b: 'Kaanga sukuma wiki na chumvi kidogo.', s1c: 'Pika ugali mdogo, pakua na mboga nyingi.',
+      s2a: 'Pika kiazi kwenye maikrowevu dakika 8–10.', s2b: 'Changanya tuna, mahindi matamu na limau kidogo.', s2c: 'Jaza kiazi na upakue na saladi kubwa.',
+      fa_e: 'Kufunga', fa_h: 'Kufunga kwa upole — kama kunakufaa tu', fa_p: 'Chagua mpango rahisi. Pamoja inahakikisha ni salama kwako kwanza na inakukumbusha kwenye simu.',
+      fa_go: '▶ Anza (majaribio ya haraka)', fa_run: 'Unafunga…', fa_done: '🎉 Umemaliza kufunga! Fungua taratibu kwa kitu chepesi.', hrs: 'saa', of: 'kati ya saa {n}',
+      fa_note: 'Saa 1 imebaki — unaweza! 💪',
+      j_e: 'Safari ya uzito', j_h: 'Maendeleo kama safari, si grafu ya kuchosha', j_p: 'Kupunguza kunashuka mlimani hadi ufukweni; kuongeza kunapanda hadi kileleni. Medali zinawaka unapoendelea.',
+      j_slide: 'Telezesha kubadilisha uzito wa leo ⬇️', j_lost: 'Umepunguza kg {n}!', j_start: 'Safari yako inaanzia hapa 🚀', j_win: 'Lengo limefikiwa! 🏆', j_like: 'Ni kama {x}', j_kg: 'kg zimebaki', j_m: ['🥉 Robo ya safari!', '🥈 Nusu ya safari!', '🥇 Robo tatu zimekamilika!', '🏆 Lengo limefikiwa!'],
+      fun: [[0.5, '🧈', 'kipande cha siagi'], [1, '🍍', 'nanasi'], [2, '🍉', 'tikiti maji dogo'], [3, '🐈', 'paka'], [5, '🎳', 'mpira wa bowling'], [8, '🐕', 'mbwa mdogo']],
+      t_e: 'Pamoja', t_h: 'Mtiane moyo', t_p: 'Ligi za kirafiki na changamoto za timu. Wengine wanaona jina la utani na pointi tu — kamwe si uzito au afya yako.',
+      t_ch: '🤝 Wiki hii: hatua 50,000 pamoja', t_tap: 'Tuma shangwe 👏', cheered: 'Umeshangilia!',
+      p_e: 'Siri', p_h: 'Data yako ni yako', p_p: 'Pamoja ni programu binafsi ya familia na marafiki, kwa mwaliko tu.',
+      p1: 'Haiuzwi kamwe', p1d: 'Taarifa zako haziuzwi, hazikodishwi wala kubadilishwa. Hakuna matangazo.',
+      p2: 'Afya yako ni siri', p2d: 'Uzito, chakula na majibu ya afya hayaonyeshwi kwa wanachama wengine kamwe.',
+      p3: 'Kiungo na PIN yako', p3d: 'PIN yako inahifadhiwa ikiwa imefichwa — hakuna anayeweza kuisoma, hata msimamizi.',
+      p4: 'Wewe ndiye mwenye uamuzi', p4d: 'Badilisha majibu yako wakati wowote, au omba akaunti na data yako zifutwe.',
+      k_h: 'Umeipenda? 💚', k_p: 'Pamoja ni ya familia na marafiki, kwa mwaliko. Omba kujiunga na utapata kiungo chako binafsi na PIN.',
+      k_ask: '✉️ Omba kujiunga', k_share: '📤 Shiriki ziara hii', k_again: '↺ Anza ziara tena', k_note: 'Haya yalikuwa majaribio — hakuna ulichogusa kilichohifadhiwa.',
+      mail_s: 'Ningependa kujiunga na Pamoja', mail_b: 'Habari! Nimeangalia ziara ya Pamoja na ningependa kujiunga.{f}\n\nJina langu:\nNchi (Uingereza au Tanzania):\nLugha (Kiingereza / Kiswahili):\n',
+      mail_f: '\n{n} alinishirikisha.', share_t: 'Angalia Pamoja 🌱 — ziara ya dakika 1, hakuna kinachohifadhiwa:', copied: 'Kiungo kimenakiliwa ✓',
+      aria: 'Picha ya safari ya uzito'
+    }
+  };
+  function t(k) { return (T[LANG] && T[LANG][k] !== undefined ? T[LANG][k] : T.en[k]); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function $(s) { return document.querySelector(s); }
+  function fmt(n) { return Math.round(n).toLocaleString('en-GB'); }
+
+  // ---- demo state (memory only) ----
+  var D = { water: 5, steps: 6200, ex: {}, won: false, meal: 1, open: false, st: {}, ate: false, plan: 16, fh: 0, running: false, fdone: false, w: 86.4, cheer: {} };
+  var KCAL = 1850, EATEN0 = 820;
+
+  // ---- little helpers ----
+  function toast(msg) { var e = $('#toast'); e.textContent = msg; e.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(function () { e.classList.remove('show'); }, 2200); }
+  function confetti() {
+    var cols = ['#1FA67A', '#FFC93C', '#FF8A3D', '#4AA8FF', '#FF6FA1', '#8B6CF6'];
+    for (var i = 0; i < 44; i++) { var c = document.createElement('i'); c.className = 'cf'; c.style.left = Math.random() * 100 + 'vw'; c.style.background = cols[i % cols.length];
+      c.style.animationDuration = (1.4 + Math.random() * 1.3) + 's'; c.style.animationDelay = Math.random() * .3 + 's'; document.body.appendChild(c); setTimeout(function (x) { return function () { x.remove(); }; }(c), 3200); }
+  }
+  function ring(pct, col) { var r = 26, c = 2 * Math.PI * r, off = c * (1 - Math.max(0, Math.min(1, pct)));
+    return '<svg viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="' + r + '"/><circle class="ring" cx="32" cy="32" r="' + r + '" stroke="' + col + '" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/></svg>'; }
+  function floatEmoji(el, e) { var r = el.getBoundingClientRect(), f = document.createElement('div'); f.className = 'float'; f.textContent = e; f.style.left = (r.left + r.width / 2 - 13) + 'px'; f.style.top = (r.top - 10) + 'px'; document.body.appendChild(f); setTimeout(function () { f.remove(); }, 1000); }
+
+  // ---- the journey picture (same idea as in the app) ----
+  function road(start, tgt, now) {
+    var W = 320, H = 236, P = [[40, 202], [282, 186], [42, 144], [280, 104], [64, 64], [212, 38]].map(function (p) { return [p[0], H - p[1]]; });
+    var mid = function (a, b) { return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; }, r1 = function (v) { return Math.round(v * 10) / 10; };
+    var pts = [P[0], mid(P[0], P[1])], d = 'M' + P[0] + ' L' + mid(P[0], P[1]);
+    for (var i = 1; i < P.length - 1; i++) { var a = mid(P[i - 1], P[i]), c = P[i], b = i < P.length - 2 ? mid(P[i], P[i + 1]) : P[i + 1]; d += ' Q' + c + ' ' + b;
+      for (var k = 1; k <= 16; k++) { var qq = k / 16, u = 1 - qq; pts.push([u * u * a[0] + 2 * u * qq * c[0] + qq * qq * b[0], u * u * a[1] + 2 * u * qq * c[1] + qq * qq * b[1]]); } }
+    var cum = [0]; for (i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    var tot = cum[cum.length - 1];
+    var at = function (f) { var L = Math.max(0, Math.min(1, f)) * tot, j = 1; while (j < cum.length - 1 && cum[j] < L) j++; var s0 = cum[j - 1], s1 = cum[j], q2 = s1 > s0 ? (L - s0) / (s1 - s0) : 0; return [r1(pts[j - 1][0] + (pts[j][0] - pts[j - 1][0]) * q2), r1(pts[j - 1][1] + (pts[j][1] - pts[j - 1][1]) * q2)]; };
+    var upTo = function (f) { var L = Math.max(0, Math.min(1, f)) * tot, o = []; for (var j = 0; j < pts.length && cum[j] <= L; j++) o.push(r1(pts[j][0]) + ',' + r1(pts[j][1])); var e = at(f); o.push(e[0] + ',' + e[1]); return o.join(' '); };
+    var f = Math.max(0, Math.min(1, (now - start) / (tgt - start)));
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(t('aria')) + '"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3F78"/><stop offset=".5" stop-color="#2C5560"/><stop offset=".85" stop-color="#1E5A6A"/><stop offset="1" stop-color="#C9A86A"/></linearGradient>' +
+      '<linearGradient id="done" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1FA67A"/><stop offset="1" stop-color="#FFC93C"/></linearGradient></defs><rect width="' + W + '" height="' + H + '" fill="url(#sky)"/>';
+    [['🌙', 292, 26, 18], ['☁️', 120, 24, 20], ['⛰️', 38, 46, 40], ['🌲', 300, 64, 20], ['🌲', 16, 104, 22], ['☁️', 230, 118, 15], ['🌲', 300, 150, 18], ['🌴', 296, 196, 26], ['⛱️', 30, 222, 20], ['🌊', 120, 232, 18], ['🐚', 170, 226, 12]]
+      .forEach(function (x) { s += '<text x="' + x[1] + '" y="' + x[2] + '" font-size="' + x[3] + '" text-anchor="middle">' + x[0] + '</text>'; });
+    s += '<path d="' + d + '" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="20" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="#33453C" stroke-width="15" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="#FFE7A0" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="6 7"/>';
+    if (f > 0) s += '<polyline points="' + upTo(f) + '" fill="none" stroke="url(#done)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>';
+    [[0, '🚩'], [.25, '🥉'], [.5, '🥈'], [.75, '🥇'], [1, '🏆']].forEach(function (c) { var p = at(c[0]), on = f >= c[0] - 1e-9;
+      s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="12.5" fill="' + (on ? '#1FA67A' : '#22302A') + '" stroke="' + (on ? '#FFC93C' : 'rgba(255,255,255,.35)') + '" stroke-width="2"/><text x="' + p[0] + '" y="' + (p[1] + 5) + '" font-size="14" text-anchor="middle"' + (on ? '' : ' opacity=".45"') + '>' + c[1] + '</text>'; });
+    var p0 = at(0), p1 = at(1);
+    s += '<text x="' + Math.max(26, p0[0]) + '" y="' + (p0[1] - 18) + '" class="wlbl" text-anchor="middle">' + start + ' kg</text><text x="' + p1[0] + '" y="' + (p1[1] + 26) + '" class="wlbl" text-anchor="middle">🎯 ' + tgt + ' kg</text>';
+    var me = at(f), bx = Math.max(30, Math.min(W - 30, me[0])), by = Math.max(18, me[1] - 44);
+    s += '<g class="wme"><text x="' + me[0] + '" y="' + (me[1] - 14) + '" font-size="26" text-anchor="middle">' + (f >= 1 ? '🥳' : '🏃') + '</text></g>' +
+      '<rect x="' + (bx - 30) + '" y="' + (by - 12) + '" width="60" height="20" rx="10" fill="#fff"/><text x="' + bx + '" y="' + (by + 3) + '" font-size="11" font-weight="800" text-anchor="middle" fill="#17211D">' + now.toFixed(1) + ' kg</text>';
+    return s + '</svg>';
+  }
+
+  // ---- the steps of the tour ----
+  var STEPS = [
+    { // 0 — welcome
+      draw: function () {
+        return '<div class="hero"><img src="../pamoja-preview.jpg" alt="Pamoja"><div class="flags">🇬🇧 💚 🇹🇿</div><h1>' + t('i_h') + '</h1><p class="lead">' + t('i_p') + '</p>' +
+          (FROM ? '<div class="pill a" style="margin-bottom:10px">' + esc(t('i_from').replace('{n}', FROM)) + '</div>' : '') + '</div>' +
+          '<div class="features"><div><span>📋</span>' + t('f1') + '</div><div><span>🍲</span>' + t('f2') + '</div><div><span>🤝</span>' + t('f3') + '</div>' +
+          '<div><span>⏳</span>' + t('f4') + '</div><div><span>🏔️</span>' + t('f5') + '</div><div><span>🔒</span>' + t('f6') + '</div></div>' +
+          '<p class="hint">' + t('i_hint') + '</p>';
+      }, next: 'start'
+    },
+    { // 1 — home
+      draw: function () {
+        var left = KCAL - EATEN0 + Math.round((D.steps - 6200) * 0.04);
+        return '<div class="eyebrow">🏠 ' + t('h_e') + '</div><h1>' + t('h_h') + '</h1><p class="lead">' + t('h_p') + '</p>' +
+          '<div class="greet"><div class="row between"><div class="fred">' + t('h_hi') + '</div></div><div class="pill" style="margin-top:8px;background:rgba(0,0,0,.2)">' + t('h_st') + '</div></div>' +
+          '<div class="card"><div class="tiles">' +
+          '<div class="tile">' + ring(D.steps / 8000, '#4AA8FF') + '<b>' + fmt(D.steps) + '</b><small>/ 8,000 ' + t('steps') + '</small></div>' +
+          '<div class="tile">' + ring(D.water / 8, '#38C6F4') + '<b>' + D.water + '/8</b><small>💧 ' + t('water') + '</small></div>' +
+          '<div class="tile">' + ring(left / KCAL, '#FFC93C') + '<b>' + fmt(left) + '</b><small>' + t('kcal') + '</small></div></div>' +
+          '<p class="hint" style="margin:12px 0 0">' + t('h_tryit') + '</p><div class="acts"><button class="btn sm" id="hW">' + t('h_w') + '</button><button class="btn sm ghost" id="hS">' + t('h_s') + '</button></div></div>';
+      },
+      bind: function () {
+        $('#hW').onclick = function () { if (D.water >= 8) { toast(t('h_wdone')); return; } D.water++; render(); if (D.water === 8) { toast(t('h_wdone')); confetti(); } };
+        $('#hS').onclick = function () { var was = D.steps; D.steps += 1000; render(); if (was < 8000 && D.steps >= 8000) { toast(t('h_sdone')); confetti(); } };
+      }
+    },
+    { // 2 — workout
+      draw: function () {
+        var X = [['🦵', t('ex1'), '12 ' + t('reps')], ['🧱', t('ex2'), '10 ' + t('reps')], ['🧘', t('ex3'), '20 ' + t('sec')], ['🚶', t('ex4'), '5 ' + t('min')]];
+        return '<div class="eyebrow">💪 ' + t('w_e') + '</div><h1>' + t('w_h') + '</h1><p class="lead">' + t('w_p') + '</p>' +
+          '<div class="card"><div class="b fred" style="font-size:17px">' + t('w_t') + '</div>' + (D.won ? '' : '<p class="hint" style="margin:8px 0 0">' + t('w_tap') + '</p>') +
+          X.map(function (x, i) { return '<button class="ex' + (D.ex[i] ? ' on' : '') + '" data-ex="' + i + '"><span class="em">' + x[0] + '</span><span><b>' + x[1] + '</b><small>' + x[2] + '</small></span><span class="tick">' + (D.ex[i] ? '✓' : '') + '</span></button>'; }).join('') +
+          (D.won ? '<div class="win">' + t('w_win') + '</div>' : '') + '</div>';
+      },
+      bind: function () {
+        document.querySelectorAll('[data-ex]').forEach(function (b) { b.onclick = function () { var i = b.getAttribute('data-ex'); D.ex[i] = !D.ex[i];
+          var all = [0, 1, 2, 3].every(function (k) { return D.ex[k]; }); if (all && !D.won) { D.won = true; confetti(); } if (!all) D.won = false; render(); }; });
+      }
+    },
+    { // 3 — food
+      draw: function () {
+        var M = D.meal === 1 ? { e: '🐟', n: t('m1'), d: t('m1d'), k: 550, s: ['s1a', 's1b', 's1c'] } : { e: '🥔', n: t('m2'), d: t('m2d'), k: 480, s: ['s2a', 's2b', 's2c'] };
+        var left = KCAL - EATEN0 - (D.ate ? M.k : 0);
+        return '<div class="eyebrow">🥗 ' + t('fo_e') + '</div><h1>' + t('fo_h') + '</h1><p class="lead">' + t('fo_p') + '</p>' +
+          '<div class="card"><div class="row between"><b>' + t('fo_left').replace('{n}', fmt(left)) + '</b><span class="muted tiny">' + fmt(KCAL) + ' kcal</span></div><div class="bar"><i style="width:' + Math.round((1 - left / KCAL) * 100) + '%"></i></div>' +
+          '<div class="chips"><button class="chip' + (D.meal === 1 ? ' on' : '') + '" data-m="1">🇹🇿 ' + t('m1') + '</button><button class="chip' + (D.meal === 2 ? ' on' : '') + '" data-m="2">🇬🇧 ' + t('m2') + '</button></div>' +
+          '<div class="meal' + (D.ate ? ' eaten' : '') + '"><div class="em">' + M.e + '</div><div class="grow"><div class="tiny muted" style="font-weight:900">' + t('lunch').toUpperCase() + ' · ' + M.k + ' KCAL</div><b>' + M.n + '</b><p>' + M.d + '</p>' +
+          '<button class="rcp" id="fH">' + t('how') + ' · ⏱ 15 min</button></div></div>' +
+          (D.open ? '<div class="steps">' + M.s.map(function (k, i) { return '<button class="' + (D.st[k] ? 'on' : '') + '" data-s="' + k + '"><i>' + (D.st[k] ? '✓' : i + 1) + '</i><span>' + t(k) + '</span></button>'; }).join('') + '</div>' : '') +
+          '<button class="btn block' + (D.ate ? ' ghost' : '') + '" id="fA" style="margin-top:12px">' + (D.ate ? t('ateDone') : t('ate')) + '</button></div>';
+      },
+      bind: function () {
+        document.querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { D.meal = Number(b.getAttribute('data-m')); D.ate = false; D.st = {}; render(); }; });
+        $('#fH').onclick = function () { D.open = !D.open; render(); };
+        document.querySelectorAll('[data-s]').forEach(function (b) { b.onclick = function () { var k = b.getAttribute('data-s'); D.st[k] = !D.st[k]; render(); }; });
+        $('#fA').onclick = function () { D.ate = !D.ate; render(); };
+      }
+    },
+    { // 4 — fasting
+      draw: function () {
+        var r = 84, c = 2 * Math.PI * r, pct = Math.min(1, D.fh / D.plan);
+        return '<div class="eyebrow">⏳ ' + t('fa_e') + '</div><h1>' + t('fa_h') + '</h1><p class="lead">' + t('fa_p') + '</p>' +
+          '<div class="card fast"><div class="chips" style="justify-content:center">' + [12, 14, 16].map(function (h) { return '<button class="chip' + (D.plan === h ? ' on' : '') + '" data-p="' + h + '"' + (D.running ? ' disabled' : '') + '>' + h + ':' + (24 - h) + '</button>'; }).join('') + '</div>' +
+          '<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="' + r + '" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="14"/><circle cx="100" cy="100" r="' + r + '" fill="none" stroke="#8B6CF6" stroke-width="14" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + (c * (1 - pct)).toFixed(1) + '" transform="rotate(-90 100 100)" style="transition:stroke-dashoffset .35s"/>' +
+          '<text x="100" y="104" text-anchor="middle" class="big">' + Math.floor(D.fh) + '</text><text x="100" y="128" text-anchor="middle" class="sm">' + t('hrs') + ' · ' + t('of').replace('{n}', D.plan) + '</text></svg>' +
+          (D.fdone ? '<div class="win">' + t('fa_done') + '</div>' : '<button class="btn block" id="fG"' + (D.running ? ' disabled style="opacity:.7"' : '') + '>' + (D.running ? '⏳ ' + t('fa_run') : t('fa_go')) + '</button>') + '</div>';
+      },
+      bind: function () {
+        document.querySelectorAll('[data-p]').forEach(function (b) { b.onclick = function () { if (D.running) return; D.plan = Number(b.getAttribute('data-p')); D.fh = 0; D.fdone = false; render(); }; });
+        var g = $('#fG'); if (g) g.onclick = function () {
+          if (D.running) return; D.running = true; D.fh = 0; D.fdone = false; render();
+          var noted = false;
+          var iv = setInterval(function () {
+            if (cur !== 4) { clearInterval(iv); D.running = false; return; }
+            D.fh += 0.5;
+            if (!noted && D.fh >= D.plan - 1) { noted = true; $('#noteT').textContent = t('fa_note'); $('#note').classList.add('show'); setTimeout(function () { $('#note').classList.remove('show'); }, 2600); }
+            if (D.fh >= D.plan) { D.fh = D.plan; D.running = false; D.fdone = true; clearInterval(iv); confetti(); }
+            render();
+          }, 220);
+        };
+      }
+    },
+    { // 5 — weight journey
+      draw: function () {
+        var start = 88, tgt = 80, lost = Math.round((start - D.w) * 10) / 10, fun = null;
+        t('fun').forEach(function (x) { if (lost >= x[0]) fun = x; });
+        var head = D.w <= tgt ? ['🏆', t('j_win'), ''] : lost < 0.1 ? ['🚀', t('j_start'), ''] : [fun ? fun[1] : '🌱', t('j_lost').replace('{n}', lost), fun ? t('j_like').replace('{x}', fun[2]) : ''];
+        return '<div class="eyebrow">⚖️ ' + t('j_e') + '</div><h1>' + t('j_h') + '</h1><p class="lead">' + t('j_p') + '</p>' +
+          '<div class="whead"><span>' + head[0] + '</span><div><b>' + head[1] + '</b><small>' + head[2] + '</small></div></div>' +
+          '<div class="world" id="world">' + road(start, tgt, D.w) + '</div>' +
+          '<p class="hint" style="margin:10px 0 0">' + t('j_slide') + '</p><input type="range" id="wR" min="79.5" max="88" step="0.1" value="' + D.w + '" aria-label="kg">' +
+          '<div class="row between tiny muted"><span>🎯 80 kg</span><span>' + Math.max(0, Math.round((D.w - 80) * 10) / 10) + ' ' + t('j_kg') + '</span><span>88 kg</span></div>';
+      },
+      bind: function () {
+        var r = $('#wR'), prev = D.w;
+        r.oninput = function () { D.w = Math.max(80, Number(r.value)); $('#world').innerHTML = road(88, 80, D.w);
+          [86, 84, 82, 80].forEach(function (m, i) { if (prev > m && D.w <= m) { toast(t('j_m')[i]); if (i === 3) confetti(); } }); prev = D.w; };
+        r.onchange = function () { render(); };
+      }
+    },
+    { // 6 — together
+      draw: function () {
+        var P = [['🦁', 'Amani', '🇬🇧', 1240, '#E8792F'], ['🦒', 'Neema', '🇹🇿', 1180, '#1FA67A'], ['🐘', 'Baraka', '🇹🇿', 990, '#5a43d6'], ['🦓', 'Sarah', '🇬🇧', 860, '#0E7378']];
+        return '<div class="eyebrow">🤝 ' + t('t_e') + '</div><h1>' + t('t_h') + '</h1><p class="lead">' + t('t_p') + '</p>' +
+          '<div class="card"><div class="b">' + t('t_ch') + '</div><div class="bar"><i style="width:72%"></i></div><div class="tiny muted" style="margin-top:4px">36,140 / 50,000 · 72%</div></div>' +
+          '<div class="card"><p class="hint" style="margin:0 0 6px">' + t('t_tap') + '</p>' + P.map(function (p, i) { var n = D.cheer[i] || 0;
+            return '<div class="lg"><span class="rk">' + (i + 1) + '</span><span class="av" style="background:' + p[4] + '">' + p[0] + '</span><div class="grow"><b>' + p[1] + ' ' + p[2] + '</b><small>⭐ ' + fmt(p[3]) + ' XP</small></div><button class="cheer' + (n ? ' on' : '') + '" data-c="' + i + '">👏 ' + (n || '') + '</button></div>'; }).join('') + '</div>';
+      },
+      bind: function () {
+        document.querySelectorAll('[data-c]').forEach(function (b) { b.onclick = function () { var i = b.getAttribute('data-c'); D.cheer[i] = (D.cheer[i] || 0) + 1; floatEmoji(b, ['👏', '🎉', '💪', '🔥', '💚'][D.cheer[i] % 5]); b.classList.add('on'); b.textContent = '👏 ' + D.cheer[i]; }; });
+      }
+    },
+    { // 7 — privacy
+      draw: function () {
+        return '<div class="eyebrow">🔒 ' + t('p_e') + '</div><h1>' + t('p_h') + '</h1><p class="lead">' + t('p_p') + '</p>' +
+          '<div class="card">' + [['🚫', 'p1'], ['🩺', 'p2'], ['🔐', 'p3'], ['🗑️', 'p4']].map(function (x) { return '<div class="pv"><span>' + x[0] + '</span><div><b>' + t(x[1]) + '</b><small>' + t(x[1] + 'd') + '</small></div></div>'; }).join('') + '</div>';
+      }, next: 'join'
+    },
+    { // 8 — join
+      draw: function () {
+        var body = t('mail_b').replace('{f}', FROM ? t('mail_f').replace('{n}', FROM) : '');
+        var mail = 'mailto:' + JOIN_EMAIL + '?subject=' + encodeURIComponent(t('mail_s')) + '&body=' + encodeURIComponent(body);
+        return '<div class="join"><div class="hero" style="padding-top:4px"><img src="../pamoja-preview.jpg" alt="Pamoja"></div><h1>' + t('k_h') + '</h1><p class="lead">' + t('k_p') + '</p>' +
+          '<div class="stack"><a class="btn block" id="kAsk" href="' + esc(mail) + '">' + t('k_ask') + '</a><button class="btn block ghost" id="kShare">' + t('k_share') + '</button><button class="btn block ghost" id="kAgain">' + t('k_again') + '</button></div>' +
+          '<p class="tiny muted" style="margin-top:16px">' + t('k_note') + '</p></div>';
+      },
+      bind: function () {
+        $('#kShare').onclick = function () {
+          var url = APP_HOME + (FROM ? '?from=' + encodeURIComponent(FROM) : '') + (LANG === 'sw' ? (FROM ? '&' : '?') + 'lang=sw' : ''), txt = t('share_t');
+          if (navigator.share) { navigator.share({ title: 'Pamoja', text: txt, url: url }).catch(function () { }); return; }
+          location.href = 'https://wa.me/?text=' + encodeURIComponent(txt + ' ' + url);
+        };
+        $('#kAgain').onclick = function () { D = { water: 5, steps: 6200, ex: {}, won: false, meal: 1, open: false, st: {}, ate: false, plan: 16, fh: 0, running: false, fdone: false, w: 86.4, cheer: {} }; go(0); };
+      }, last: true
+    }
+  ];
+
+  // ---- navigation ----
+  var cur = 0, dir = 1;
+  function render() {
+    var s = STEPS[cur], y = window.scrollY;
+    $('#stage').innerHTML = '<div class="step' + (dir > 0 ? ' fwd' : dir < 0 ? ' back' : '') + '">' + s.draw() + '</div>';
+    dir = 0; // only animate when the step changes
+    if (s.bind) s.bind();
+    $('#dots').innerHTML = STEPS.map(function (x, i) { return '<i class="' + (i <= cur ? 'on' : '') + '"></i>'; }).join('');
+    $('#back').style.visibility = cur ? 'visible' : 'hidden';
+    var n = $('#next'); n.style.display = s.last ? 'none' : '';
+    n.textContent = s.next === 'start' ? t('start') : s.next === 'join' ? t('join') : t('next');
+    $('#back').setAttribute('aria-label', t('back'));
+    $('#tag').textContent = t('tag'); $('#demo').textContent = t('demo');
+    document.querySelectorAll('.lang button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-l') === LANG); });
+    document.documentElement.lang = LANG === 'sw' ? 'sw' : 'en';
+    window.scrollTo(0, y);
+  }
+  function go(i) { if (i < 0 || i >= STEPS.length) return; dir = i > cur ? 1 : -1; cur = i; $('#toast').classList.remove('show'); render(); window.scrollTo(0, 0); }
+  $('#next').onclick = function () { go(cur + 1); };
+  $('#back').onclick = function () { go(cur - 1); };
+  document.querySelectorAll('.lang button').forEach(function (b) { b.onclick = function () { LANG = b.getAttribute('data-l'); render(); }; });
+  // swipe between steps (not while sliding the weight)
+  var sx = null, sy = null;
+  $('#stage').addEventListener('touchstart', function (e) { if (e.target.type === 'range') { sx = null; return; } sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  $('#stage').addEventListener('touchend', function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1)); sx = null; }, { passive: true });
+  document.addEventListener('keydown', function (e) { if (e.target.tagName === 'INPUT') return; if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+  dir = 1; render();
+})();
+</script>
+</body>
+</html>
